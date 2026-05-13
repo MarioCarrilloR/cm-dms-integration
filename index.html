@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClearMechanic × DMS — Digital SLT Integration Touchpoints</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Mulish:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/dist/tabler-icons.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --font-display: 'Sora', 'Helvetica Neue', Arial, sans-serif;
+      --font-body:    'Mulish', 'Helvetica Neue', Arial, sans-serif;
+
+      --cm-blue:        #0052CC;
+      --cm-blue-mid:    #1A6FEB;
+      --cm-blue-light:  #E8F2FF;
+      --cm-blue-border: #B3CFFF;
+
+      --teal:        #1D9E75;
+      --teal-light:  #E0F7EE;
+      --teal-mid:    #0F6E56;
+      --teal-dark:   #064034;
+      --teal-border: #7DD3B8;
+
+      --amber:        #B45309;
+      --amber-light:  #FEF3C7;
+      --amber-border: #FCD34D;
+
+      --purple:        #6D28D9;
+      --purple-light:  #EDE9FE;
+      --purple-border: #C4B5FD;
+
+      --navy:        #0D1B35;
+      --text-1:      #1A2332;
+      --text-2:      #45556A;
+      --text-3:      #8398B4;
+
+      --border:      #DDE4EE;
+      --border-2:    #EBF0F7;
+
+      --bg-page:     #F2F5F9;
+      --bg-card:     #FFFFFF;
+      --bg-subtle:   #F8FAFD;
+
+      --r-sm: 6px;
+      --r-md: 10px;
+      --r-lg: 14px;
+      --r-xl: 20px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-page);
+      color: var(--text-1);
+      font-size: 14px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ──────────────────── HEADER ──────────────────── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--navy);
+      border-bottom: 3px solid var(--teal);
+      padding: 0 40px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-text {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.3px;
+    }
+
+    .logo-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--teal);
+      border-radius: 50%;
+    }
+
+    .header-divider {
+      width: 1px;
+      height: 24px;
+      background: rgba(255,255,255,0.15);
+    }
+
+    .header-doc {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-conf {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .badge-gm {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #fff;
+      background: #0076BE;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    /* ──────────────────── PAGE WRAPPER ──────────────────── */
+    .page-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 48px 28px 100px;
+    }
+
+    /* ──────────────────── HERO ──────────────────── */
+    .hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 40px 44px;
+      margin-bottom: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--cm-blue) 0%, var(--teal) 100%);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: var(--text-2);
+      line-height: 1.75;
+      max-width: 700px;
+      margin-bottom: 32px;
+    }
+
+    /* ──────────────────── LEGEND ──────────────────── */
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-2);
+    }
+
+    .legend-label {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-3);
+      align-self: center;
+      margin-right: 4px;
+    }
+
+    .leg-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 14px;
+      border-radius: 30px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-2);
+      background: var(--bg-subtle);
+    }
+
+    .leg-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .ld-teal   { background: var(--teal); }
+    .ld-gray   { background: #B0BBC7; }
+    .ld-purple { background: var(--purple); }
+
+    .pill-dms { background: #D1E8FF; color: #0044AA; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+    .pill-cm  { background: var(--teal-light); color: var(--teal-mid); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+
+    /* ──────────────────── JOURNEY NAV ──────────────────── */
+    .journey-nav {
+      display: flex;
+      align-items: flex-start;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 40px;
+      gap: 0;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .journey-nav::-webkit-scrollbar { display: none; }
+
+    .jn-step {
+      flex: 1;
+      min-width: 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      cursor: pointer;
+      text-decoration: none;
+      padding: 0 4px;
+      transition: opacity 0.15s;
+    }
+
+    .jn-step:hover { opacity: 0.8; }
+
+    .jn-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: calc(50% + 22px);
+      right: calc(-50% + 22px);
+      height: 2px;
+      background: var(--border);
+      z-index: 0;
+    }
+
+    .jn-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 8px;
+      border: 2px solid transparent;
+      transition: transform 0.15s;
+    }
+
+    .jn-step:hover .jn-circle { transform: scale(1.1); }
+
+    .jc-dms   { background: var(--teal); color: #fff; border-color: var(--teal-mid); }
+    .jc-nodms { background: #E8EDF3; color: #7A8899; border-color: #CBD5E1; }
+
+    .jn-label {
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text-3);
+      max-width: 88px;
+    }
+
+    /* ──────────────────── STEP CARDS ──────────────────── */
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      margin-bottom: 28px;
+      overflow: hidden;
+      scroll-margin-top: 80px;
+      transition: box-shadow 0.2s;
+    }
+
+    .step-card:hover {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    }
+
+    /* Card header */
+    .sc-head {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 22px 32px;
+      border-bottom: 1px solid var(--border-2);
+    }
+
+    .sc-num {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .sn-dms   { background: var(--teal-light); color: var(--teal-mid); }
+    .sn-nodms { background: #EEF2F7; color: #6B7A8D; }
+
+    .sc-meta { flex: 1; min-width: 0; }
+
+    .sc-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 3px;
+      letter-spacing: -0.2px;
+    }
+
+    .sc-subtitle {
+      font-size: 12px;
+      color: var(--text-3);
+      font-weight: 500;
+    }
+
+    .sc-badge {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 5px 14px;
+      border-radius: 30px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sb-dms   { background: var(--teal-light); color: var(--teal-mid); border: 1px solid var(--teal-border); }
+    .sb-nodms { background: #EEF2F7; color: #6B7A8D; border: 1px solid #CBD5E1; }
+
+    /* Card body */
+    .sc-body {
+      padding: 28px 32px;
+    }
+
+    .sc-desc {
+      font-size: 14px;
+      color: var(--text-2);
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    /* Section label */
+    .sec-label {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 14px;
+    }
+
+    /* Scenario grid */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 620px) {
+      .scenario-grid { grid-template-columns: 1fr; }
+    }
+
+    .scenario-card {
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 16px 18px;
+      background: var(--bg-subtle);
+      display: flex;
+      gap: 14px;
+    }
+
+    .sc-icon-wrap {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .si-customer { background: var(--cm-blue-light); color: var(--cm-blue); }
+    .si-dealer   { background: var(--amber-light);   color: var(--amber);   }
+    .si-cm       { background: var(--teal-light);    color: var(--teal);    }
+
+    .sc-inner { flex: 1; min-width: 0; }
+
+    .sc-who {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 4px;
+    }
+
+    .sc-text {
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.6;
+    }
+
+    .sc-bullets {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .sc-bullet {
+      display: flex;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--text-2);
+      align-items: flex-start;
+    }
+
+    .sc-bullet-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--teal-light);
+      color: var(--teal-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* DMS integration box */
+    .dms-box {
+      border: 1.5px solid var(--teal-border);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .dms-box-head {
+      background: var(--teal-light);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dms-box-head-text {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal-mid);
+    }
+
+    .dms-flow-list { background: #FAFFFE; }
+
+    .dms-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 14px 20px;
+      border-top: 1px solid #D4EEE4;
+    }
+
+    .dms-row:first-child { border-top: none; }
+
+    .dms-dir {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      min-width: 170px;
+    }
+
+    .d-pill {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .dp-dms { background: #D1E8FF; color: #003D99; }
+    .dp-cm  { background: var(--teal-light); color: var(--teal-dark); }
+    .dp-both { background: #FEF3C7; color: #92400E; }
+
+    .d-arrow {
+      color: var(--text-3);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .dms-desc {
+      font-size: 13px;
+      color: #1A3A2E;
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    /* No-DMS box */
+    .nodms-box {
+      border: 1px dashed #CBD5E1;
+      border-radius: var(--r-lg);
+      padding: 16px 20px;
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--text-3);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .nodms-box i { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+
+    /* Customer experience box */
+    .cx-box {
+      background: var(--purple-light);
+      border: 1px solid var(--purple-border);
+      border-radius: var(--r-md);
+      padding: 14px 18px;
+      margin-top: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .cx-box i { font-size: 18px; color: var(--purple); flex-shrink: 0; margin-top: 2px; }
+
+    .cx-text {
+      font-size: 13px;
+      color: #3B1F7A;
+      line-height: 1.6;
+    }
+
+    .cx-text strong { font-weight: 700; }
+
+    /* Single scenario (full width) */
+    .scenario-single {
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 16px 18px;
+      background: var(--bg-subtle);
+      display: flex;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    /* Divider */
+    .sc-div {
+      height: 1px;
+      background: var(--border-2);
+      margin: 24px 0;
+    }
+
+    /* Sub-step flow */
+    .substep-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .substep-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-2);
+    }
+
+    .substep-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--teal-light);
+      color: var(--teal-mid);
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Summary table */
+    .summary-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+
+    .summary-head {
+      background: var(--navy);
+      padding: 20px 32px;
+    }
+
+    .summary-head-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .summary-head-sub {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 2px;
+    }
+
+    table.summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .summary-table th {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-3);
+      padding: 12px 20px;
+      text-align: left;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-table td {
+      padding: 13px 20px;
+      border-bottom: 1px solid var(--border-2);
+      vertical-align: top;
+      color: var(--text-2);
+    }
+
+    .summary-table tr:last-child td { border-bottom: none; }
+    .summary-table tr:hover td { background: var(--bg-subtle); }
+
+    .st-step-name {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .st-badge-yes { display: inline-flex; align-items: center; gap: 5px; background: var(--teal-light); color: var(--teal-mid); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+    .st-badge-no  { display: inline-flex; align-items: center; gap: 5px; background: #EEF2F7; color: #6B7A8D; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+
+    /* Footer */
+    .page-footer {
+      text-align: center;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-3);
+      line-height: 2;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--cm-blue);
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .site-header { padding: 0 20px; }
+      .header-doc  { display: none; }
+      .page-wrap   { padding: 28px 16px 80px; }
+      .hero        { padding: 28px 24px; }
+      .hero-title  { font-size: 22px; }
+      .sc-head     { padding: 18px 22px; flex-wrap: wrap; }
+      .sc-body     { padding: 22px; }
+      .dms-dir     { min-width: 130px; }
+      .sc-badge    { display: none; }
+      .summary-table th:nth-child(3),
+      .summary-table td:nth-child(3) { display: none; }
+    }
+
+    @media print {
+      .site-header { position: relative; }
+      .step-card   { break-inside: avoid; page-break-inside: avoid; }
+      .journey-nav { display: none; }
+    }
+
+    /* Fade-in animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header class="site-header">
+  <div class="header-left">
+    <div class="logo-mark">
+      <span class="logo-text">ClearMechanic <span class="logo-dot"></span></span>
+    </div>
+    <div class="header-divider"></div>
+    <div class="header-doc">Digital SLT Integration — DMS Touchpoints</div>
+  </div>
+  <div class="header-right">
+    <span class="badge-gm">General Motors</span>
+  </div>
+</header>
+
+<div class="page-wrap">
+
+  <!-- ══ HERO ══ -->
+  <div class="hero fade-in">
+    <div class="hero-eyebrow">Integration overview · 2026</div>
+    <h1 class="hero-title">Where ClearMechanic and the DMS<br>work together</h1>
+    <p class="hero-desc">
+      This document maps the complete customer service journey — from scheduling an appointment to paying the final invoice —
+      and identifies every point where ClearMechanic and a Dealer Management System (DMS) exchange information.
+      Each step shows who initiates the action, what data flows, and in which direction.
+    </p>
+
+    <div class="legend-row">
+      <span class="legend-label">Legend</span>
+      <div class="leg-item"><div class="leg-dot ld-teal"></div> DMS integration touchpoint</div>
+      <div class="leg-item"><div class="leg-dot ld-gray"></div> No DMS integration at this step</div>
+      <div class="leg-item"><div class="leg-dot ld-purple"></div> Customer-facing experience</div>
+      <div class="leg-item"><span class="pill-dms">DMS</span> Dealer Management System</div>
+      <div class="leg-item"><span class="pill-cm">CM</span> ClearMechanic</div>
+    </div>
+  </div>
+
+  <!-- ══ JOURNEY NAV ══ -->
+  <nav class="journey-nav" aria-label="Journey steps">
+    <a class="jn-step" href="#step1">
+      <div class="jn-circle jc-dms">1</div>
+      <div class="jn-label">Appointment Scheduling</div>
+    </a>
+    <a class="jn-step" href="#step2">
+      <div class="jn-circle jc-dms">2</div>
+      <div class="jn-label">Check-in &amp; Repair Order</div>
+    </a>
+    <a class="jn-step" href="#step3">
+      <div class="jn-circle jc-nodms">3</div>
+      <div class="jn-label">Vehicle Inspection (MPVI)</div>
+    </a>
+    <a class="jn-step" href="#step4">
+      <div class="jn-circle jc-dms">4</div>
+      <div class="jn-label">RO Status &amp; Updates</div>
+    </a>
+    <a class="jn-step" href="#step5">
+      <div class="jn-circle jc-dms">5</div>
+      <div class="jn-label">Estimate &amp; Customer Approval</div>
+    </a>
+    <a class="jn-step" href="#step6">
+      <div class="jn-circle jc-dms">6</div>
+      <div class="jn-label">Online Payment</div>
+    </a>
+    <a class="jn-step" href="#step7">
+      <div class="jn-circle jc-dms">7</div>
+      <div class="jn-label">Repair Order Closure</div>
+    </a>
+  </nav>
+
+  <!-- ══════════════════════════════
+       STEP 1 — APPOINTMENT
+       ══════════════════════════════ -->
+  <div class="step-card fade-in" id="step1">
+    <div class="sc-head">
+      <div class="sc-num sn-dms">1</div>
+      <div class="sc-meta">
+        <div class="sc-title">Appointment Scheduling</div>
+        <div class="sc-subtitle">Digital Scheduling &amp; Leads</div>
+      </div>
+      <div class="sc-badge sb-dms"><i class="ti ti-arrows-exchange" style="font-size:13px;vertical-align:-1px;margin-right:4px"></i>DMS Integration</div>
+    </div>
+    <div class="sc-body">
+      <p class="sc-desc">
+        A service appointment can be created from four different starting points. Regardless of where it originates,
+        both systems stay in sync. The appointment number can be defined by the DMS or by ClearMechanic —
+        this is configurable per dealership.
+      </p>
+
+      <div class="sec-label">Four possible scenarios</div>
+      <div class="scenario-grid">
+
+        <div class="scenario-card">
+          <div class="sc-icon-wrap si-customer"><i class="ti ti-device-mobile"></i></div>
+          <div class="sc-inner">
+            <div class="sc-who">Scenario A &mdash; Customer via DMS channel</div>
+            <div class="sc-text">
+              The customer schedules through the DMS's own app, website, or phone line.
+              The <strong>DMS creates the appointment in ClearMechanic</strong>.
+              The DMS defines the appointment number.
+            </div>
+          </div>
+        </div>
+
+        <div class="scenario-card">
+          <div class="sc-icon-wrap si-dealer"><i class="ti ti-headset"></i></div>
+          <div class="sc-inner">
+            <div class="sc-who">Scenario B &mdash; Dealer agent schedules in DMS</div>
+            <div class="sc-text">
+              A dealer employee creates the appointment inside the DMS software on behalf of the customer.
+              The <strong>DMS pushes the appointment to ClearMechanic</strong>.
+              The DMS defines the appointment number.
+            </div>
+          </div>
+        </div>
+
+        <div class="scenario-card">
+          <div class="sc-icon-wrap si-customer"><i class="ti ti-calendar-plus"></i></div>
+          <div class="sc-inner">
+            <div class="sc-who">Scenario C &mdash; Customer via ClearMechanic Online Booking</div>
+            <div class="sc-text">
+              The customer schedules through ClearMechanic's own online appointment site.
+              <strong>ClearMechanic creates the appointment in the DMS</strong>.
+              The appointment number assignment is configurable — DMS or CM can define it.
+            </div>
+          </div>
+        </div>
+
+        <div class="scenario-card">
+          <div class="sc-icon-wrap si-cm"><i class="ti ti-user-check"></i></div>
+          <div class="sc-inner">
+            <div class="sc-who">Scenario D &mdash; ClearMechanic user schedules in CM</div>
+            <div class="sc-text">
+              A service advisor or scheduler creates the appointment directly inside ClearMechanic.
+              <strong>ClearMechanic notifies the DMS</strong>.
+              The appointment number assignment is configurable — DMS or CM can define it.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="dms-box">
+        <div class="dms-box-head">
+          <i class="ti ti-arrows-exchange" style="font-size:15px;color:var(--teal-mid)"></i>
+          <span class="dms-box-head-text">DMS integration detail</span>
+        </div>
+        <div class="dms-flow-list">
+          <div class="dms-row">
+            <div class="dms-dir">
+              <span class="d-pill dp-dms">DMS</span>
+              <span class="d-arrow">→</span>
+              <span class="d-pill dp-cm">CM</span>
+            </div>
+            <div class="dms-desc">
+              <strong>Scenarios A &amp; B:</strong> The DMS sends full appointment details to ClearMechanic — customer name and contact, vehicle information, service reason, date and time, and the assigned service advisor. The DMS defines the appointment number.
+            </div>
+          </div>
+          <div class="dms-row">
+            <div class="dms-dir">
+              <span class="d-pill dp-cm">CM</span>
+              <span class="d-arrow">→</span>
+              <span class="d-pill dp-dms">DMS</span>
+            </div>
+            <div class="dms-desc">
+              <strong>Scenarios C &amp; D:</strong> ClearMechanic sends the appointment to the DMS. Appointment number assignment is configurable per dealership setup.
+            </div>
+          </div>
+          <div class="dms-row">
+            <div class="dms-dir">
+              <span class="d-pill dp-both">Both</span>
+              <span class="d-arrow">↔</span>
+            </div>
+            <div class="dms-desc">
+              <strong>Updates &amp; cancellations</strong> are always synced in both directions. A change or cancellation in either system is immediately reflected in the other.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       STEP 2 — CHECK-IN & REPAIR ORDER
+       ══════════════════════════════ -->
+  <div class="step-card fade-in" id="step2">
+    <div class="sc-head">
+      <div class="sc-num sn-dms">2</div>
+      <div class="sc-meta">
+        <div class="sc-title">Vehicle Check-in &amp; Repair Order Creation</div>
+        <div class="sc-subtitle">Mobile Service Advisor Check-in</div>
+      </div>
+      <div class="sc-badge sb-dms"><i class="ti ti-arrows-exchange" style="font-size:13px;vertical-align:-1px;margin-right:4px"></i>DMS Integration</div>
+    </div>
+    <div class="sc-body">
+      <p class="sc-desc">
+        When the customer arrives, the service advisor opens a Repair Order (RO) to formally begin the service.
+        The RO can be created from either system. In all cases, the <strong>official RO number is always assigned by the DMS</strong>.
+      </p>
+
+      <div class="sec-label">Two possible scenarios</div>
+      <div class="scenario-grid">
+
+        <div class="scenario-card">
+          <div class="sc-icon-wrap si-dealer"><i class="ti ti-clipboard-list"></i></div>
+          <div class="sc-inner">
+            <div class="sc-who">Scenario A &mdash; RO created first in the DMS</div>
+            <div class="sc-text">
+              The DMS creates the Repair Order and sends it to ClearMechanic.
+              The advisor then opens the RO inside the <strong>ClearMechanic mobile app</strong> and completes the check-in from there.
+              The DMS defines the RO number.
+            </div>
+          </div>
+        </div>
+
+        <div class="scenario-card">
+          <div class="sc-icon-wrap si-cm"><i class="ti ti-scan"></i></div>
+          <div class="sc-inner">
+            <div class="sc-who">Scenario B &mdash; RO created from the ClearMechanic mobile app</div>
+            <div class="sc-text">
+              The advisor scans the vehicle's VIN or license plate directly in the ClearMechanic app.
+              ClearMechanic queries the DMS to retrieve the customer profile and vehicle history.
+              After the advisor confirms the details, ClearMechanic creates the RO and notifies the DMS — which returns the official RO number.
+            </div>
+            <div class="sc-bullets">
+              <div class="sc-bullet"><div class="sc-bullet-dot">1</div><span>CM queries DMS: customer &amp; vehicle lookup by VIN or plate</span></div>
+              <div class="sc-bullet"><div class="sc-bullet-dot">2</div><span>DMS returns: customer name, contact info, vehicle history</span></div>
+              <div class="sc-bullet"><div class="sc-bullet-dot">3</div><span>Advisor confirms details; CM notifies DMS of new RO</span></div>
+              <div class="sc-bullet"><div class="sc-bullet-dot">4</div><span>DMS assigns and returns the official RO number</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="dms-box">
+        <div class="dms-box-head">
+          <i class="ti ti-arrows-exchange" style="font-size:15px;color:var(--teal-mid)"></i>
+          <span class="dms-box-head-text">DMS integration detail</span>
+        </div>
+        <div class="dms-flow-list">
+          <div class="dms-row">
+            <div class="dms-dir">
+              <span class="d-pill dp-dms">DMS</span>
+              <span class="d-arrow">→</span>
+              <span class="d-pill dp-cm">CM</span>
+            </div>
+            <div class="dms-desc">
+              <strong>Scenario A:</strong> DMS sends the complete Repair Order to ClearMechanic — customer data, vehicle information, service advisor, planned services, and the DMS-assigned RO number.
+            </div>
+          </div>
+          <div class="dms-row">
+            <div class="dms-dir">
+              <span class="d-pill dp-cm">CM</span>
+              <span class="d-arrow">→</span>
+              <span class="d-pill dp-dms">DMS</span>
+            </div>
+            <div class="dms-desc">
+              <strong>Scenario B (step 1):</strong> ClearMechanic requests customer &amp; vehicle data from the DMS using the scanned VIN or license plate.
+            </div>
+          </div>
+          <div class="dms-row">
+            <div class="dms-dir">
+              <span class="d-pill dp-dms">DMS</span>
+              <span class="d-arrow">→</span>
+              <span class="d-pill dp-cm">CM</span>
+            </div>
+            <div class="dms-desc">
+              <strong>Scenario B (step 2):</strong> DMS returns the customer profile and vehicle records. ClearMechanic pre-populates the check-in form with this information.
+            </div>
+          </div>
+          <div class="dms-row">
+            <div class="dms-dir">
+              <span class="d-pill dp-cm">CM</span>
+              <span class="d-arrow">→</span>
+              <span class="d-pill dp-dms">DMS</span>
+            </div>
+            <div class="dms-desc">
+              <strong>Scenario B (step 3):</strong> ClearMechanic notifies the DMS of the newly created RO. The DMS assigns the official RO number and returns it to ClearMechanic.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       STEP 3 — MPVI
+       ══════════════════════════════ -->
+  <div class="step-card fade-in" id="step3">
+    <div class="sc-head">
+      <div class="sc-num sn-nodms">3</div>
+      <div class="sc-meta">
+        <div class="sc-title">Vehicle Inspection (Digital MPVI)</div>
+        <div class="sc-subtitle">Multi-Point Vehicle Inspection &amp; Image / Video Messaging</div>
+      </div>
+      <div class="sc-badge sb-nodms"><i class="ti ti-minus" style="font-size:13px;vertical-align:-1px;margin-right:4px"></i>No DMS integration</div>
+    </div>
+    <div class="sc-body">
+      <p class="sc-desc">
+        The technician performs the full vehicle inspection using the ClearMechanic mobile app.
+        Each inspection point is documented with photos and videos recorded directly on the device.
+        This step happens entirely within ClearMechanic — no data exchange with the DMS occurs here.
+      </p>
+
+      <div class="nodms-box">
+        <i class="ti ti-info-circle"></i>
+        <div>
+          All inspection data — findings, photos, and videos — is stored in ClearMechanic and linked to the Repair Order.
+          This evidence is shared with the customer in the next step so they can make informed decisions about each repair item.
+        </div>
+      </div>
+
+      <div class="cx-box">
+        <i class="ti ti-photo-video"></i>
+        <div class="cx-text">
+          <strong>Customer-facing:</strong> The customer does not interact at this stage. Their digital experience begins in Step 5, when they receive the estimate alongside the inspection photos and videos for each item.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       STEP 4 — RO STATUS & UPDATES
+       ══════════════════════════════ -->
+  <div class="step-card fade-in" id="step4">
+    <div class="sc-head">
+      <div class="sc-num sn-dms">4</div>
+      <div class="sc-meta">
+        <div class="sc-title">Repair Order Status &amp; Updates</div>
+        <div class="sc-subtitle">Two-Way Messaging &amp; Live RO Sync</div>
+      </div>
+      <div class="sc-badge sb-dms"><i class="ti ti-arrows-exchange" style="font-size:13px;vertical-align:-1px;margin-right:4px"></i>DMS Integration</div>
+    </div>
+    <div class="sc-body">
+      <p class="sc-desc">
+        Throughout the visit, the Repair Order can be updated in either system. Stage progressions, service advisor changes,
+        mileage updates, and any other modifications are always kept in sync between ClearMechanic and the DMS —
+        regardless of which side initiates the change.
+      </p>
+
+      <div class="dms-box">
+        <div class="dms-box-head">
+          <i class="ti ti-arrows-exchange" style="font-size:15px;color:var(--teal-mid)"></i>
+          <span class="dms-box-head-text">DMS integration detail</span>
+        </div>
+        <div class="dms-flow-list">
+          <div class="dms-row">
+            <div class="dms-dir">
+              <span class="d-pill dp-cm">CM</span>
+              <span class="d-arrow">→</span>
+              <span class="d-pill dp-dms">DMS</span>
+            </div>
+            <div class="dms-desc">
+              Any change made to the RO in ClearMechanic — repair stage, assigned technician or advisor, vehicle mileage, additional services added — is automatically sent to the DMS to keep both systems current.
+            </div>
+          </div>
+          <div class="dms-row">
+            <div class="dms-dir">
+              <span class="d-pill dp-dms">DMS</span>
+              <span class="d-arrow">→</span>
+              <span class="d-pill dp-cm">CM</span>
+            </div>
+            <div class="dms-desc">
+              If a change is made to the RO from the DMS side, the DMS sends those updates to ClearMechanic so both records remain consistent.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cx-box">
+        <i class="ti ti-map-pin-check"></i>
+        <div class="cx-text">
+          <strong>Customer-facing — Service Visit Tracking:</strong> The customer can view the current repair stage of their vehicle in real time through their digital repair order — without needing to call the dealership. They always know whether the vehicle is in inspection, waiting for parts, being repaired, or ready for pickup.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       STEP 5 — ESTIMATE & APPROVAL
+       ══════════════════════════════ -->
+  <div class="step-card fade-in" id="step5">
+    <div class="sc-head">
+      <div class="sc-num sn-dms">5</div>
+      <div class="sc-meta">
+        <div class="sc-title">Digital Estimate &amp; Customer Approval</div>
+        <div class="sc-subtitle">Digital Estimates — powered by DMS inventory</div>
+      </div>
+      <div class="sc-badge sb-dms"><i class="ti ti-arrows-exchange" style="font-size:13px;vertical-align:-1px;margin-right:4px"></i>DMS Integration</div>
+    </div>
+    <div class="sc-body">
+      <p class="sc-desc">
+        The service advisor builds the estimate inside ClearMechanic, pulling parts and labor rates directly from the DMS's own inventory catalog.
+        Once complete, the estimate — along with the inspection photos and videos — is shared digitally with the customer.
+        After the customer responds, the finalized estimate is then sent back to the DMS.
+      </p>
+
+      <div class="sec-label">Three-stage process</div>
+
+      <div class="scenario-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+
+        <div class="scenario-card">
+          <div class="sc-icon-wrap si-dealer"><i class="ti ti-search"></i></div>
+          <div class="sc-inner">
+            <div class="sc-who">5.1 — Advisor queries DMS inventory</div>
+            <div class="sc-text">
+              For each inspection finding, the advisor searches the DMS parts and labor catalog directly from ClearMechanic.
+              ClearMechanic retrieves matching jobs, parts, and labor rates from the DMS in real time.
+            </div>
+          </div>
+        </div>
+
+        <div class="scenario-card">
+          <div class="sc-icon-wrap si-customer"><i class="ti ti-thumb-up"></i></div>
+          <div class="sc-inner">
+            <div class="sc-who">5.2 — Customer reviews and decides</div>
+            <div class="sc-text">
+              The customer receives their digital repair order and can approve or decline each line item individually.
+              They can view the photos and videos from the inspection for each item before deciding.
+            </div>
+          </div>
+        </div>
+
+        <div class="scenario-card">
+          <div class="sc-icon-wrap si-cm"><i class="ti ti-send"></i></div>
+          <div class="sc-inner">
+            <div class="sc-who">5.3 — Final estimate sent to DMS</div>
+            <div class="sc-text">
+              Once the customer completes their review, ClearMechanic sends the full estimate to the DMS —
+              itemized by approved, declined, and pending status — linked to the Repair Order number.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="dms-box">
+        <div class="dms-box-head">
+          <i class="ti ti-arrows-exchange" style="font-size:15px;color:var(--teal-mid)"></i>
+          <span class="dms-box-head-text">DMS integration detail</span>
+        </div>
+        <div class="dms-flow-list">
+          <div class="dms-row">
+            <div class="dms-dir">
+              <span class="d-pill dp-cm">CM</span>
+              <span class="d-arrow">→</span>
+              <span class="d-pill dp-dms">DMS</span>
+            </div>
+            <div class="dms-desc">
+              <strong>Step 5.1:</strong> ClearMechanic queries the DMS inventory to search for parts, jobs, and labor associated with the vehicle make, model, year, and specific service type.
+            </div>
+          </div>
+          <div class="dms-row">
+            <div class="dms-dir">
+              <span class="d-pill dp-dms">DMS</span>
+              <span class="d-arrow">→</span>
+              <span class="d-pill dp-cm">CM</span>
+            </div>
+            <div class="dms-desc">
+              DMS returns the available inventory items with pricing, stock availability, and associated labor hours and rates. The advisor selects from these to build the estimate.
+            </div>
+          </div>
+          <div class="dms-row">
+            <div class="dms-dir">
+              <span class="d-pill dp-cm">CM</span>
+              <span class="d-arrow">→</span>
+              <span class="d-pill dp-dms">DMS</span>
+            </div>
+            <div class="dms-desc">
+              <strong>Step 5.3:</strong> After the customer approves or declines each item, ClearMechanic sends the complete quote to the DMS — with a breakdown of approved, declined, and pending amounts — linked to the RO number.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cx-box">
+        <i class="ti ti-photo"></i>
+        <div class="cx-text">
+          <strong>Customer-facing — Digital Estimates:</strong> The customer can review each repair item alongside the actual photos and videos taken during the inspection. They approve or decline each item individually, remotely, from any device — no phone call or dealership visit required.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       STEP 6 — ONLINE PAYMENT
+       ══════════════════════════════ -->
+  <div class="step-card fade-in" id="step6">
+    <div class="sc-head">
+      <div class="sc-num sn-dms">6</div>
+      <div class="sc-meta">
+        <div class="sc-title">Online Payment</div>
+        <div class="sc-subtitle">Online Bill Pay — touch-free payment experience</div>
+      </div>
+      <div class="sc-badge sb-dms"><i class="ti ti-arrows-exchange" style="font-size:13px;vertical-align:-1px;margin-right:4px"></i>DMS Integration</div>
+    </div>
+    <div class="sc-body">
+      <p class="sc-desc">
+        ClearMechanic enables a fully remote payment experience. The customer can choose to pay at the moment they approve the estimate,
+        or later when they receive a notification that the vehicle is ready. Payment confirmation is automatically synced to the DMS.
+      </p>
+
+      <div class="scenario-single">
+        <div class="sc-icon-wrap si-customer"><i class="ti ti-credit-card"></i></div>
+        <div class="sc-inner">
+          <div class="sc-who">Customer payment flow</div>
+          <div class="sc-text">
+            The customer has two options: pay immediately when approving the estimate, or wait and pay later.
+            When the vehicle is ready, the customer receives a <strong>WhatsApp message with a secure payment link</strong>.
+            They can complete the payment directly from their phone or computer — no need to visit the dealership or be put on hold.
+          </div>
+        </div>
+      </div>
+
+      <div class="dms-box">
+        <div class="dms-box-head">
+          <i class="ti ti-arrows-exchange" style="font-size:15px;color:var(--teal-mid)"></i>
+          <span class="dms-box-head-text">DMS integration detail</span>
+        </div>
+        <div class="dms-flow-list">
+          <div class="dms-row">
+            <div class="dms-dir">
+              <span class="d-pill dp-cm">CM</span>
+              <span class="d-arrow">→</span>
+              <span class="d-pill dp-dms">DMS</span>
+            </div>
+            <div class="dms-desc">
+              When payment is confirmed in ClearMechanic, the payment details — amount, payment method, and date — are sent to the DMS and linked to the Repair Order, triggering the invoicing process.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cx-box">
+        <i class="ti ti-brand-whatsapp"></i>
+        <div class="cx-text">
+          <strong>Customer-facing — WhatsApp payment link:</strong> The customer receives a WhatsApp notification with a direct, secure payment link. No app download required. They pay in seconds from their phone, and both ClearMechanic and the DMS are immediately updated.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       STEP 7 — RO CLOSURE
+       ══════════════════════════════ -->
+  <div class="step-card fade-in" id="step7">
+    <div class="sc-head">
+      <div class="sc-num sn-dms">7</div>
+      <div class="sc-meta">
+        <div class="sc-title">Repair Order Closure</div>
+        <div class="sc-subtitle">Final sync — vehicle ready for pickup</div>
+      </div>
+      <div class="sc-badge sb-dms"><i class="ti ti-arrows-exchange" style="font-size:13px;vertical-align:-1px;margin-right:4px"></i>DMS Integration</div>
+    </div>
+    <div class="sc-body">
+      <p class="sc-desc">
+        Once the service is complete and the vehicle is ready for pickup, the Repair Order is closed.
+        The RO can be closed from either system — whichever closes it first automatically notifies the other.
+      </p>
+
+      <div class="dms-box">
+        <div class="dms-box-head">
+          <i class="ti ti-arrows-exchange" style="font-size:15px;color:var(--teal-mid)"></i>
+          <span class="dms-box-head-text">DMS integration detail</span>
+        </div>
+        <div class="dms-flow-list">
+          <div class="dms-row">
+            <div class="dms-dir">
+              <span class="d-pill dp-cm">CM</span>
+              <span class="d-arrow">→</span>
+              <span class="d-pill dp-dms">DMS</span>
+            </div>
+            <div class="dms-desc">
+              If the Repair Order is closed in ClearMechanic (for example, after payment is confirmed), ClearMechanic automatically notifies the DMS to close the corresponding RO on its side.
+            </div>
+          </div>
+          <div class="dms-row">
+            <div class="dms-dir">
+              <span class="d-pill dp-dms">DMS</span>
+              <span class="d-arrow">→</span>
+              <span class="d-pill dp-cm">CM</span>
+            </div>
+            <div class="dms-desc">
+              If the Repair Order is closed from the DMS (for example, after invoicing), the DMS notifies ClearMechanic to close and archive the RO on its side.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cx-box">
+        <i class="ti ti-circle-check"></i>
+        <div class="cx-text">
+          <strong>Customer-facing:</strong> The customer's digital repair order is marked complete. They retain access to a full service summary — what was inspected, what was repaired, the final estimate, and their payment receipt.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       SUMMARY TABLE
+       ══════════════════════════════ -->
+  <div class="summary-section fade-in">
+    <div class="summary-head">
+      <div class="summary-head-title">Integration touchpoints at a glance</div>
+      <div class="summary-head-sub">All 7 steps of the Digital SLT journey</div>
+    </div>
+    <table class="summary-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Step</th>
+          <th>DMS Integration</th>
+          <th>Data that flows</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1</strong></td>
+          <td><span class="st-step-name">Appointment Scheduling</span></td>
+          <td><span class="st-badge-yes"><i class="ti ti-arrows-exchange" style="font-size:12px"></i> Both directions</span></td>
+          <td>Customer info, vehicle, appointment date/time, service reason, appointment number</td>
+        </tr>
+        <tr>
+          <td><strong>2</strong></td>
+          <td><span class="st-step-name">Check-in &amp; Repair Order</span></td>
+          <td><span class="st-badge-yes"><i class="ti ti-arrows-exchange" style="font-size:12px"></i> Both directions</span></td>
+          <td>Customer &amp; vehicle lookup, RO creation, official RO number (always assigned by DMS)</td>
+        </tr>
+        <tr>
+          <td><strong>3</strong></td>
+          <td><span class="st-step-name">Vehicle Inspection (MPVI)</span></td>
+          <td><span class="st-badge-no"><i class="ti ti-minus" style="font-size:12px"></i> None</span></td>
+          <td>Inspection data, photos &amp; videos stored in ClearMechanic only</td>
+        </tr>
+        <tr>
+          <td><strong>4</strong></td>
+          <td><span class="st-step-name">RO Status &amp; Updates</span></td>
+          <td><span class="st-badge-yes"><i class="ti ti-arrows-exchange" style="font-size:12px"></i> Both directions</span></td>
+          <td>Stage changes, advisor/technician updates, mileage, additional services</td>
+        </tr>
+        <tr>
+          <td><strong>5</strong></td>
+          <td><span class="st-step-name">Digital Estimate &amp; Approval</span></td>
+          <td><span class="st-badge-yes"><i class="ti ti-arrows-exchange" style="font-size:12px"></i> Both directions</span></td>
+          <td>Inventory query (parts, jobs, labor) from DMS; finalized quote sent back to DMS after customer approval</td>
+        </tr>
+        <tr>
+          <td><strong>6</strong></td>
+          <td><span class="st-step-name">Online Payment</span></td>
+          <td><span class="st-badge-yes"><i class="ti ti-arrow-right" style="font-size:12px"></i> CM → DMS</span></td>
+          <td>Payment confirmation: amount, method, date — linked to the Repair Order</td>
+        </tr>
+        <tr>
+          <td><strong>7</strong></td>
+          <td><span class="st-step-name">Repair Order Closure</span></td>
+          <td><span class="st-badge-yes"><i class="ti ti-arrows-exchange" style="font-size:12px"></i> Both directions</span></td>
+          <td>RO closure notification — whichever system closes it first notifies the other</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <div class="page-footer">
+    <div><span class="footer-logo">ClearMechanic</span> — Digital SLT Integration Touchpoints</div>
+    <div>Prepared for <strong>General Motors Team</strong> &nbsp;·&nbsp; 2026</div>
+    <div style="margin-top:8px;font-size:11px;">Questions? Contact the ClearMechanic team at <a href="mailto:openapi@clearcheck.us" style="color:var(--cm-blue);text-decoration:none;">openapi@clearcheck.us</a></div>
+  </div>
+
+</div><!-- /page-wrap -->
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }),
+    { threshold: 0.08 }
+  );
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
